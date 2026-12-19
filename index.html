@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My House - Tabs with Images</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to My Place</h1>
+
+        <!-- Tab Buttons -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="openTab(event, 'home')">About Home</button>
+            <button class="tab-btn" onclick="openTab(event, 'room')">About Room</button>
+            <button class="tab-btn" onclick="openTab(event, 'garden')">About Garden</button>
+        </div>
+
+        <!-- Tab 1: About Home -->
+        <div id="home" class="tab-content active">
+            <img src="https://unsplash.com" alt="Cozy modern house exterior" class="tab-img">
+            <h2>About Home</h2>
+            <p>My home is a peaceful and comfortable place where my family lives. It has plenty of natural light, fresh air, and a warm atmosphere.</p>
+            <ul>
+                <li>Spacious living room for family gatherings</li>
+                <li>Modern kitchen with dining area</li>
+                <li>Located in a quiet neighborhood</li>
+            </ul>
+        </div>
+
+        <!-- Tab 2: About Room -->
+        <div id="room" class="tab-content">
+            <img src="https://unsplash.com" alt="Clean bedroom and study area" class="tab-img">
+            <h2>About Room</h2>
+            <p>My personal room is organized for both relaxation and study. It features a clean desk setup and cozy lighting.</p>
+            <ul>
+                <li>Study desk with computer setup</li>
+                <li>Bookshelf and storage wardrobe</li>
+                <li>Large window facing the morning sun</li>
+            </ul>
+        </div>
+
+        <!-- Tab 3: About Garden -->
+        <div id="garden" class="tab-content">
+            <img src="https://unsplash.com" alt="Green backyard garden with flowers" class="tab-img">
+            <h2>About Garden</h2>
+            <p>The garden is my favorite spot to unwind outdoors. It is filled with green plants, seasonal flowers, and fresh herbs.</p>
+            <ul>
+                <li>Marigold, rose, and jasmine plants</li>
+                <li>Small seating area for morning tea</li>
+                <li>Eco-friendly watering system</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript to switch between tabs -->
+    <script>
+        function openTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
